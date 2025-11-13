@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNight - Profil Agent</title>
+    <link rel="stylesheet" href="styles/main.css"> <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Styles spécifiques pour cette page, à intégrer dans votre main.css ou responsive.css pour une meilleure pratique */
+        .profile-section {
+            padding: 80px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .profile-form {
+            text-align: left;
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .profile-form .form-group {
+            margin-bottom: 15px;
+        }
+        .profile-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .profile-form input[type="text"], 
+        .profile-form textarea, 
+        .profile-form select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .contact-section {
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f7f7f7;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>SafeNight</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">Retour Accueil</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="profile-section">
+        <div class="container">
+            <h2>Bienvenue, Agent <span id="agentDisplay"></span> !</h2>
+            <p>Veuillez compléter votre profil pour finaliser votre inscription et commencer à recevoir des courses.</p>
+
+            <div class="profile-form">
+                <h3>Informations Complémentaires de Sécurité</h3>
+                <form id="completeAgentForm">
+                    <div class="form-group">
+                        <label for="photo">Photo de Profil (Image)</label>
+                        <input type="file" id="photo" accept="image/*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="details">Détails/Certifications</label>
+                        <textarea id="details" placeholder="Décrivez vos certifications et votre parcours"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="fightStyle">Style de Combat Principal</label>
+                        <select id="fightStyle" required>
+                            <option value="">Sélectionner un style</option>
+                            <option value="karate">Karaté</option>
+                            <option value="kickboxing">Kick Boxing</option>
+                            <option value="taekwondo">Taekwondo</option>
+                            <option value="jiu-jitsu">Jiu-Jitsu</option>
+                            <option value="boxe-anglaise">Boxe Anglaise</option>
+                            <option value="lutte">Lutte</option>
+                            <option value="judo">Judo</option>
+                            <option value="defense-perso">Systèmes de Défense Personnelle</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Lieu de Domicile (Quartier/Ville)</label>
+                        <input type="text" id="location" placeholder="Ex: Douala, Bonamoussadi" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="disponibility">Statut de Disponibilité</label>
+                        <select id="disponibility" required>
+                            <option value="available">Disponible</option>
+                            <option value="unavailable">Non Disponible</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">Finaliser le Profil</button>
+                </form>
+            </div>
+
+            <div class="contact-section">
+                <h3>Contactez le Service Client</h3>
+                <p>Besoin d'aide ou d'informations supplémentaires ? Contactez-nous directement :</p>
+                <p>
+                    <i class="fas fa-phone"></i>
+                    **Téléphone :** <a href="tel:+237650420929">+237 650420929</a>
+                </p>
+                <p>
+                    <i class="fas fa-envelope"></i>
+                    **Email :** <a href="mailto:contact@safenight.cm">contact@safenight.cm</a>
+                </p>
+                <p>Notre équipe vous répondra dans les plus brefs délais.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const agentName = localStorage.getItem('tempAgentName') || 'Nouveau';
+            document.getElementById('agentDisplay').textContent = agentName;
+
+            const completeForm = document.getElementById('completeAgentForm');
+            completeForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Ici, vous simuleriez l'envoi des données complètes au serveur
+                
+                // Effacer les données temporaires
+                localStorage.removeItem('tempAgentName');
+                localStorage.removeItem('tempAgentEmail');
+
+                alert(`Profil de ${agentName} complété avec succès ! Votre candidature est en cours de vérification. Vous serez contacté par email.`);
+                
+                // Redirection vers la page d'accueil ou un tableau de bord agent
+                window.location.href = 'index.html'; 
+            });
+        });
+    </script>
+</body>
+</html>

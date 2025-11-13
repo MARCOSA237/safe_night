@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeNight - Contact & Réservation</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Styles de base pour cette page (conservés pour la lisibilité) */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding-top: 80px;
+            background-color: #f4f4f9;
+        }
+        .reservation-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 30px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .reservation-container h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+        .name-group {
+            display: flex;
+            gap: 20px;
+        }
+        .name-group .form-group {
+            flex: 1;
+        }
+        .info-display {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+        }
+        .info-item {
+            flex: 1;
+            text-align: center;
+        }
+        .info-item strong {
+            display: block;
+            font-size: 1.2em;
+            color: #007bff;
+        }
+        .whatsapp-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #25D366;
+            color: white;
+            text-align: center;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: background-color 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .whatsapp-button:hover {
+            background-color: #1DA851;
+        }
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0 0 0 / 10%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+        .nav-logo {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #007bff;
+        }
+        /* NOUVEAUX STYLES pour l'agent */
+        .agent-profile {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            background-color: #f8f9fa;
+        }
+        .agent-profile img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 3px solid #007bff;
+        }
+        .agent-profile-info h4 {
+            margin: 0 0 5px 0;
+            color: #007bff;
+        }
+        .agent-profile-info p {
+            margin: 0;
+            font-size: 0.9em;
+            color: #555;
+        }
+        .hidden-agent-info {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-logo">
+            <i class="fas fa-shield-alt"></i>
+            <span>SafeNight</span>
+        </div>
+        <div>
+            <a href="index.html" class="btn btn-outline">Retour à l'accueil</a>
+        </div>
+    </nav>
+    
+    <div class="reservation-container">
+        <h2>Réservation et Contact Agent</h2>
+        
+        <div class="agent-profile hidden-agent-info" id="agentProfileSection">
+            <img src="" alt="Photo de l'agent" id="agentPhoto">
+            <div class="agent-profile-info">
+                <h4>Agent sélectionné: <span id="agentNameDisplay"></span></h4>
+                <p>Votre demande sera directement envoyée à cet agent.</p>
+            </div>
+        </div>
+        
+        <form id="reservationForm">
+            <input type="hidden" id="agentName" value="Agent Indéfini">
+
+            <h3>Vos Informations de Contact</h3>
+            
+            <div class="name-group">
+                <div class="form-group">
+                    <label for="clientFirstname">Prénom (pour WhatsApp)</label>
+                    <input type="text" id="clientFirstname" placeholder="Votre Prénom" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientLastname">Nom (pour WhatsApp)</label>
+                    <input type="text" id="clientLastname" placeholder="Votre Nom" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="clientPhone">Votre Numéro de Téléphone (WhatsApp)</label>
+                <input type="tel" id="clientPhone" placeholder="+237 6xx xx xx xx" required>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h3>Détails du Trajet</h3>
+            
+            <div class="form-group">
+                <label for="quartierDepart">Votre Quartier de Départ (Douala)</label>
+                <select id="quartierDepart" required>
+                    <option value="">-- Sélectionnez votre quartier --</option>
+                    <option value="Akwa">Akwa</option>
+                    <option value="Bonamoussadi">Bonamoussadi</option>
+                    <option value="Bali">Bali</option>
+                    <option value="Bonanjo">Bonanjo</option>
+                    <option value="Logpom">Logpom</option>
+                    <option value="Makepe">Makepe</option>
+                    <option value="PK 10">PK 10</option>
+                    <option value="Logbessou">Logbessou</option>
+                    <option value="Ndogbong">Ndogbong</option>
+                    <option value="Bonaberi">Bonabéri</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="quartierArrivee">Quartier de Destination (Douala)</label>
+                <select id="quartierArrivee" required>
+                    <option value="">-- Sélectionnez votre destination --</option>
+                    <option value="Akwa">Akwa</option>
+                    <option value="Bonamoussadi">Bonamoussadi</option>
+                    <option value="Bali">Bali</option>
+                    <option value="Bonanjo">Bonanjo</option>
+                    <option value="Logpom">Logpom</option>
+                    <option value="Makepe">Makepe</option>
+                    <option value="PK 10">PK 10</option>
+                    <option value="Logbessou">Logbessou</option>
+                    <option value="Ndogbong">Ndogbong</option>
+                    <option value="Bonaberi">Bonabéri</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="adresseArrivee">Adresse de Destination (Précise, pour l'agent)</label>
+                <input type="text" id="adresseArrivee" placeholder="Ex: Rue 301, Derrière Hôpital X" required>
+            </div>
+
+
+            <div class="info-display">
+                <div class="info-item">
+                    <label>Distance Estimée</label>
+                    <strong id="displayDistance">0 km</strong>
+                </div>
+                <div class="info-item">
+                    <label>Temps d'Arrivée Agent</label>
+                    <strong id="displayTime">0 min</strong>
+                </div>
+                <div class="info-item">
+                    <label>Prix Total Estimé</label>
+                    <strong id="displayPrice">0 FCFA</strong>
+                </div>
+            </div>
+
+            <hr style="margin: 30px 0;">
+
+            <h3>Modalités de Paiement</h3>
+            <div class="form-group">
+                <label for="paymentMethod">Mode de Paiement (à la fin de la course)</label>
+                <select id="paymentMethod" required>
+                    <option value="">-- Choisir le mode de paiement --</option>
+                    <option value="Orange Money">Orange Money</option>
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="Espèces (Cash)">Espèces (Cash)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="whatsapp-button">
+                <i class="fab fa-whatsapp"></i>
+                Confirmer la Réservation (Envoyer sur WhatsApp)
+            </button>
+        </form>
+    </div>
+
+    <script>
+        // TARIFS ET DISTANCES ESTIMÉES (Simulées basées sur Douala)
+        const BASE_PRICE = 1000; // Frais de base en FCFA
+        const PRICE_PER_KM = 200; // Coût par km en FCFA
+        const TIME_PER_KM_MINUTES = 1.5; // Temps par km en minutes
+        const AGENT_PREP_TIME = 5; // Temps de préparation de l'agent en minutes
+        
+        // Matrice de distances approximatives (en km) entre les quartiers de Douala
+        const DISTANCE_MATRIX = {
+            'Akwa': {
+                'Akwa': 1, 'Bonamoussadi': 7.5, 'Bali': 3, 'Bonanjo': 2, 'Logpom': 10, 'Makepe': 8, 'PK 10': 15, 'Logbessou': 12, 'Ndogbong': 6, 'Bonaberi': 9
+            },
+            'Bonamoussadi': {
+                'Akwa': 7.5, 'Bonamoussadi': 1, 'Bali': 9, 'Bonanjo': 10, 'Logpom': 3, 'Makepe': 4, 'PK 10': 8, 'Logbessou': 7, 'Ndogbong': 5, 'Bonaberi': 15
+            },
+            'Bali': {
+                'Akwa': 3, 'Bonamoussadi': 9, 'Bali': 1, 'Bonanjo': 3, 'Logpom': 12, 'Makepe': 10, 'PK 10': 17, 'Logbessou': 14, 'Ndogbong': 8, 'Bonaberi': 7
+            },
+            'Bonanjo': {
+                'Akwa': 2, 'Bonamoussadi': 10, 'Bali': 3, 'Bonanjo': 1, 'Logpom': 13, 'Makepe': 11, 'PK 10': 18, 'Logbessou': 15, 'Ndogbong': 9, 'Bonaberi': 6
+            },
+            'Logpom': {
+                'Akwa': 10, 'Bonamoussadi': 3, 'Bali': 12, 'Bonanjo': 13, 'Logpom': 1, 'Makepe': 3, 'PK 10': 6, 'Logbessou': 5, 'Ndogbong': 7, 'Bonaberi': 16
+            },
+            'Makepe': {
+                'Akwa': 8, 'Bonamoussadi': 4, 'Bali': 10, 'Bonanjo': 11, 'Logpom': 3, 'Makepe': 1, 'PK 10': 7, 'Logbessou': 6, 'Ndogbong': 4, 'Bonaberi': 15
+            },
+            'PK 10': {
+                'Akwa': 15, 'Bonamoussadi': 8, 'Bali': 17, 'Bonanjo': 18, 'Logpom': 6, 'Makepe': 7, 'PK 10': 1, 'Logbessou': 4, 'Ndogbong': 10, 'Bonaberi': 20
+            },
+            'Logbessou': {
+                'Akwa': 12, 'Bonamoussadi': 7, 'Bali': 14, 'Bonanjo': 15, 'Logpom': 5, 'Makepe': 6, 'PK 10': 4, 'Logbessou': 1, 'Ndogbong': 8, 'Bonaberi': 18
+            },
+            'Ndogbong': {
+                'Akwa': 6, 'Bonamoussadi': 5, 'Bali': 8, 'Bonanjo': 9, 'Logpom': 7, 'Makepe': 4, 'PK 10': 10, 'Logbessou': 8, 'Ndogbong': 1, 'Bonaberi': 13
+            },
+            'Bonaberi': {
+                'Akwa': 9, 'Bonamoussadi': 15, 'Bali': 7, 'Bonanjo': 6, 'Logpom': 16, 'Makepe': 15, 'PK 10': 20, 'Logbessou': 18, 'Ndogbong': 13, 'Bonaberi': 1
+            }
+        };
+
+        function calculateEstimate() {
+            const depart = document.getElementById('quartierDepart').value;
+            const arrivee = document.getElementById('quartierArrivee').value;
+            
+            let distance = 0;
+            let price = 0;
+            let time = 0;
+
+            if (depart && arrivee && DISTANCE_MATRIX[depart] && DISTANCE_MATRIX[depart][arrivee]) {
+                distance = DISTANCE_MATRIX[depart][arrivee];
+                
+                // Calcul du prix : Tarif de base + (distance * coût/km)
+                price = BASE_PRICE + (distance * PRICE_PER_KM);
+                
+                // Calcul du temps : Temps de préparation + (distance * temps/km)
+                time = AGENT_PREP_TIME + (distance * TIME_PER_KM_MINUTES);
+            }
+
+            // Mise à jour de l'affichage
+            document.getElementById('displayDistance').textContent = distance.toFixed(1) + ' km';
+            document.getElementById('displayTime').textContent = Math.round(time) + ' min';
+            document.getElementById('displayPrice').textContent = price.toLocaleString('fr-FR') + ' FCFA';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // 1. Logique Agent et Image (conservée)
+            const urlParams = new URLSearchParams(window.location.search);
+            const agent = urlParams.get('agent');
+            const image = urlParams.get('image');
+
+            const agentProfileSection = document.getElementById('agentProfileSection');
+            const agentPhoto = document.getElementById('agentPhoto');
+            const agentNameDisplay = document.getElementById('agentNameDisplay');
+            const agentNameInput = document.getElementById('agentName');
+            
+            if (agent && image) {
+                agentProfileSection.classList.remove('hidden-agent-info'); 
+                agentPhoto.src = decodeURIComponent(image); 
+                agentPhoto.alt = `Photo de l'agent ${agent}`;
+                agentNameDisplay.textContent = agent;
+                agentNameInput.value = agent;
+            } else {
+                 agentNameInput.value = "Premier Agent Disponible";
+                 agentNameDisplay.textContent = "Premier Agent Disponible";
+                 agentProfileSection.querySelector('p').textContent = "Aucun agent n'est sélectionné. Le premier agent disponible sera assigné.";
+            }
+
+            // 2. Événements pour le calcul (NOUVEAU)
+            document.getElementById('quartierDepart').addEventListener('change', calculateEstimate);
+            document.getElementById('quartierArrivee').addEventListener('change', calculateEstimate);
+
+            // Appel initial pour afficher 0 FCFA ou une valeur par défaut
+            calculateEstimate();
+
+
+            // 3. Logique d'envoi WhatsApp (mise à jour)
+            document.getElementById('reservationForm').addEventListener('submit', function(event) {
+                event.preventDefault(); 
+
+                // Récupération des données du formulaire
+                const finalAgentName = document.getElementById('agentName').value;
+                const clientFirstname = document.getElementById('clientFirstname').value;
+                const clientLastname = document.getElementById('clientLastname').value;
+                const clientPhone = document.getElementById('clientPhone').value;
+                const quartierDepart = document.getElementById('quartierDepart').value;
+                const quartierArrivee = document.getElementById('quartierArrivee').value;
+                const adresseArrivee = document.getElementById('adresseArrivee').value;
+                const paymentMethod = document.getElementById('paymentMethod').value;
+                
+                // Récupération des infos affichées
+                const distance = document.getElementById('displayDistance').textContent;
+                const time = document.getElementById('displayTime').textContent;
+                const price = document.getElementById('displayPrice').textContent;
+                
+                // Vérification basique
+                if (!quartierDepart || !quartierArrivee || !clientFirstname || !clientPhone || !paymentMethod) {
+                    alert("Veuillez remplir tous les champs obligatoires (Quartiers, Nom, Téléphone, Paiement)!");
+                    return;
+                }
+
+                // Construction du message WhatsApp
+                const message = `*Nouvelle Demande de Réservation SafeNight*%0A%0A` +
+                                `*Agent ciblé:* ${finalAgentName}%0A` +
+                                `*Client:* ${clientFirstname} ${clientLastname}%0A` +
+                                `*Tél. Client:* ${clientPhone}%0A%0A` +
+                                
+                                `*Détails du Trajet:*%0A` +
+                                `-> *Départ:* ${quartierDepart}%0A` +
+                                `-> *Destination (Quartier):* ${quartierArrivee}%0A` +
+                                `-> *Destination (Adresse Précise):* ${adresseArrivee}%0A%0A` +
+                                
+                                `*Infos Course (Estimées):*%0A` +
+                                `-> *Distance:* ${distance}%0A` +
+                                `-> *Arrivée Agent:* ${time}%0A` +
+                                `-> *Prix Estimé:* ${price}%0A` +
+                                `-> *Paiement:* ${paymentMethod}%0A%0A` +
+                                
+                                `*Confirmation:* Veuillez répondre rapidement pour valider la course.`;
+
+                const whatsappNumber = '237650420929'; 
+                const whatsappLink = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+                window.open(whatsappLink, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
